@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FitMate: an AI fitness coach
 
-## Getting Started
+FitMate builds a personalised workout routine and diet plan from your goals, fitness level, injuries,
+equipment and dietary needs, then keeps your plans in your profile so you can come back to them.
 
-First, run the development server:
+## Features
+
+- **Guided onboarding:** eight short questions about your goals, schedule, experience, injuries, equipment
+  and diet.
+- **AI-generated programs:** Qwen2.5-72B-Instruct (via Hugging Face Inference) writes a weekly workout plan
+  with exercises, sets and reps, and a matching diet plan with meals and macronutrient guidelines.
+- **Profile:** saved plans with one active program, stored per user in MySQL.
+- **Accounts:** sign-up and sign-in with Clerk; users are synced to the database.
+
+## Tech stack
+
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · shadcn/ui · Clerk · Hugging Face Inference ·
+MySQL
+
+## Run it locally
+
+```bash
+git clone https://github.com/sahilmishra108/fitmate.git
+cd fitmate
+npm install
+```
+
+Create the database tables with [`schema.sql`](schema.sql), then add a `.env.local` file:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=...
+CLERK_SECRET_KEY=...
+HF_TOKEN=...
+MYSQL_HOST=localhost
+MYSQL_USER=...
+MYSQL_PASSWORD=...
+MYSQL_DATABASE=fitmate
+```
+
+Start the development server and open <http://localhost:3000>:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | Purpose |
+| --- | --- |
+| `src/app/generate-program/` | Onboarding questions and program generation |
+| `src/app/profile/` | Saved programs |
+| `src/app/api/generate/` | Chat completion endpoint |
+| `src/app/api/plans/` · `src/app/api/users/sync/` | Plan storage and user sync |
+| `src/lib/` | AI client, database connection and helpers |
+| `schema.sql` | MySQL schema |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
