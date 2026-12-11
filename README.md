@@ -1,21 +1,26 @@
-# FitMate: an AI fitness coach
+# Fitmate: an AI fitness coach
 
-FitMate builds a personalised workout routine and diet plan from your goals, fitness level, injuries,
-equipment and dietary needs, then keeps your plans in your profile so you can come back to them.
+Fitmate builds a personalised workout routine and diet plan from your goals, fitness level, schedule,
+equipment, injuries and dietary needs, then saves your plans to your account so you can come back to them.
+
+**Live:** <https://fitmate-five.vercel.app>
 
 ## Features
 
-- **Guided onboarding:** eight short questions about your goals, schedule, experience, injuries, equipment
-  and diet.
-- **AI-generated programs:** Qwen2.5-72B-Instruct (via Hugging Face Inference) writes a weekly workout plan
-  with exercises, sets and reps, and a matching diet plan with meals and macronutrient guidelines.
-- **Profile:** saved plans with one active program, stored per user in MySQL.
-- **Accounts:** sign-up and sign-in with Clerk; users are synced to the database.
+- **Voice or text onboarding:** eight short questions, read aloud by the coach. Answer by speaking
+  (Chrome and Edge), by typing, or by tapping a suggested answer. A progress panel shows what you've told it so far.
+- **AI-generated programs:** Qwen2.5-72B-Instruct (via Hugging Face Inference) writes a weekly workout split
+  with exercises, sets, reps and rest, a matching diet plan with calories and macros, and recovery tips.
+  Injuries and equipment limits are planned around.
+- **Readable plans:** each plan is shown in Workout, Diet and Tips tabs, with tables for the exercises.
+- **My plans:** every plan you generate is saved. Pick any one to read it, and mark which one is active.
+- **Accounts:** sign-up and sign-in with Clerk. Your database record is created on first use, and the API
+  only ever returns or changes the signed-in user's own plans.
 
 ## Tech stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · shadcn/ui · Clerk · Hugging Face Inference ·
-MySQL
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · Clerk ·
+Hugging Face Inference · MySQL · Vercel
 
 ## Run it locally
 
@@ -30,11 +35,16 @@ Create the database tables with [`schema.sql`](schema.sql), then add a `.env.loc
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=...
 CLERK_SECRET_KEY=...
-HF_TOKEN=...
+HF_TOKEN=...                 # Hugging Face access token
 MYSQL_HOST=localhost
 MYSQL_USER=...
 MYSQL_PASSWORD=...
 MYSQL_DATABASE=fitmate
+
+# Optional
+MYSQL_PORT=3306
+MYSQL_SSL=true               # for hosted MySQL that requires TLS
+HF_MODEL=Qwen/Qwen2.5-72B-Instruct
 ```
 
 Start the development server and open <http://localhost:3000>:
@@ -43,15 +53,27 @@ Start the development server and open <http://localhost:3000>:
 npm run dev
 ```
 
+`GET /api/health` reports whether the database is reachable.
+
+## Deploying
+
+The app is deployed on Vercel. Add the environment variables above in the Vercel project settings and
+point `MYSQL_*` at a MySQL database reachable from the internet. Vercel blocks Next.js versions with known
+security issues, so keep `next` up to date.
+
 ## Project structure
 
 | Path | Purpose |
 | --- | --- |
-| `src/app/generate-program/` | Onboarding questions and program generation |
-| `src/app/profile/` | Saved programs |
-| `src/app/api/generate/` | Chat completion endpoint |
-| `src/app/api/plans/` · `src/app/api/users/sync/` | Plan storage and user sync |
-| `src/lib/` | AI client, database connection and helpers |
+| `src/app/page.tsx` | Home page |
+| `src/app/generate-program/` | Voice/text questionnaire and plan generation |
+| `src/app/profile/` | My plans: saved plans and the active plan |
+| `src/app/api/generate/` | Plan generation (signed-in users only) |
+| `src/app/api/plans/` | List, save and activate the signed-in user's plans |
+| `src/app/api/health/` | Database health check |
+| `src/lib/plan.ts` | Questions, prompt and plan parsing |
+| `src/lib/current-user.ts` | Maps the Clerk user to a database user |
+| `src/components/` | Navbar, footer, plan view, Markdown renderer and home page sections |
 | `schema.sql` | MySQL schema |
 
 ## License

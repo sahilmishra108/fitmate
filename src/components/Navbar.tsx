@@ -10,7 +10,7 @@ const Navbar = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-md border-b border-border py-3">
-      <div className="container mx-auto flex items-center justify-between">
+      <div className="container mx-auto flex items-center justify-between px-4">
         {/* LOGO */}
         <Link href="/" className="flex items-center gap-2">
           <div className="p-1 bg-primary/10 rounded">
@@ -22,7 +22,7 @@ const Navbar = () => {
         </Link>
 
         {/* NAVIGATION */}
-        <nav className="flex items-center gap-5">
+        <nav className="flex items-center gap-3 sm:gap-5">
           {isSignedIn ? (
             <>
               <Link
@@ -30,7 +30,7 @@ const Navbar = () => {
                 className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
                 <HomeIcon size={16} />
-                <span>Home</span>
+                <span className="hidden sm:inline">Home</span>
               </Link>
 
               <Link
@@ -38,7 +38,7 @@ const Navbar = () => {
                 className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
                 <DumbbellIcon size={16} />
-                <span>Generate</span>
+                <span className="hidden sm:inline">Generate</span>
               </Link>
 
               <Link
@@ -46,12 +46,12 @@ const Navbar = () => {
                 className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
                 <UserIcon size={16} />
-                <span>Profile</span>
+                <span className="hidden sm:inline">Profile</span>
               </Link>
               <Button
                 asChild
                 variant="outline"
-                className="ml-2 border-primary/50 text-primary hover:text-white hover:bg-primary/10"
+                className="ml-2 hidden md:inline-flex border-primary/50 text-primary hover:text-white hover:bg-primary/10"
               >
                 <Link href="/generate-program">Get Started</Link>
               </Button>

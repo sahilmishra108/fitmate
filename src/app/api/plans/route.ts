@@ -1,57 +1,70 @@
 import { db } from "@/lib/db";
+import { getDbUserId } from "@/lib/current-user";
 import { NextResponse } from "next/server";
 import { RowDataPacket, ResultSetHeader } from "mysql2";
 
-export async function POST(req: Request) {
-    try {
-        const body = await req.json();
-        const { clerkId, name, workoutPlan, dietPlan, isActive } = body;
+const unauthorized = () => NextResponse.json({ error: "Sign in required" }, { status: 401 });
 
-        if (!clerkId) {
-            return NextResponse.json({ error: "Missing clerkId" }, { status: 400 });
-        }
+// List the signed-in user's plans, newest first.
+export async function GET() {
+  try {
+    const userId = await getDbUserId();
+    if (!userId) return unauthorized();
 
-        const [users] = await db.query<RowDataPacket[]>("SELECT id FROM users WHERE clerk_id = ?", [clerkId]);
-        if (users.length === 0) {
-            return NextResponse.json({ error: "User not found" }, { status: 404 });
-        }
-        const dbUserId = users[0].id;
-
-        if (isActive) {
-            await db.query("UPDATE plans SET is_active = FALSE WHERE user_id = ?", [dbUserId]);
-        }
-
-        const [result] = await db.query<ResultSetHeader>(
-            "INSERT INTO plans (user_id, name, workout_plan, diet_plan, is_active) VALUES (?, ?, ?, ?, ?)",
-            [dbUserId, name, JSON.stringify(workoutPlan), JSON.stringify(dietPlan), isActive]
-        );
-
-        return NextResponse.json({ planId: result.insertId });
-    } catch (error) {
-        console.error("Error creating plan:", error);
-        return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
-    }
+    const [plans] = await db.query<RowDataPacket[]>(
+      "SELECT id, name, workout_plan, diet_plan, is_active, created_at FROM plans WHERE user_id = ? ORDER BY created_at DESC",
+      [userId]
+    );
+    return NextResponse.json(plans);
+  } catch (error) {
+    console.error("Error fetching plans:", error);
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+  }
 }
 
-export async function GET(req: Request) {
-    const { searchParams } = new URL(req.url);
-    const clerkId = searchParams.get("clerkId");
+// Save a new plan for the signed-in user and make it the active one.
+export async function POST(req: Request) {
+  try {
+    const userId = await getDbUserId();
+    if (!userId) return unauthorized();
 
-    if (!clerkId) {
-        return NextResponse.json({ error: "Missing clerkId" }, { status: 400 });
+    const { name, workoutPlan, dietPlan } = await req.json();
+    if (!name || !workoutPlan || !dietPlan) {
+      return NextResponse.json({ error: "Missing plan fields" }, { status: 400 });
     }
 
-    try {
-        const [users] = await db.query<RowDataPacket[]>("SELECT id FROM users WHERE clerk_id = ?", [clerkId]);
-        if (users.length === 0) {
-            return NextResponse.json({ error: "User not found" }, { status: 404 });
-        }
-        const dbUserId = users[0].id;
+    await db.query("UPDATE plans SET is_active = FALSE WHERE user_id = ?", [userId]);
+    const [result] = await db.query<ResultSetHeader>(
+      "INSERT INTO plans (user_id, name, workout_plan, diet_plan, is_active) VALUES (?, ?, ?, ?, TRUE)",
+      [userId, String(name).slice(0, 255), JSON.stringify(workoutPlan), JSON.stringify(dietPlan)]
+    );
 
-        const [plans] = await db.query("SELECT * FROM plans WHERE user_id = ? ORDER BY created_at DESC", [dbUserId]);
-        return NextResponse.json(plans);
-    } catch (error) {
-        console.error("Error fetching plans:", error);
-        return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ planId: result.insertId });
+  } catch (error) {
+    console.error("Error creating plan:", error);
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+  }
+}
+
+// Make one of the signed-in user's plans the active one.
+export async function PATCH(req: Request) {
+  try {
+    const userId = await getDbUserId();
+    if (!userId) return unauthorized();
+
+    const { id } = await req.json();
+    const [owned] = await db.query<RowDataPacket[]>(
+      "SELECT id FROM plans WHERE id = ? AND user_id = ?",
+      [id, userId]
+    );
+    if (owned.length === 0) {
+      return NextResponse.json({ error: "Plan not found" }, { status: 404 });
     }
+
+    await db.query("UPDATE plans SET is_active = (id = ?) WHERE user_id = ?", [id, userId]);
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Error activating plan:", error);
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+  }
 }

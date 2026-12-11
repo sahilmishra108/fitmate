@@ -1,10 +1,9 @@
-import { SignUp } from '@clerk/nextjs';
-import React from 'react';
+import { SignUp } from "@clerk/nextjs";
 
-const SignUpPage = () => {
-  return <main className='flex h-screen w-full items-center justify-center'>
-  <SignUp />
-   </main>
-};
-
-export default SignUpPage;
+export default function SignUpPage() {
+  return (
+    <div className="bg-glow flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-12">
+      <SignUp />
+    </div>
+  );
+}
