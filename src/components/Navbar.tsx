@@ -1,7 +1,7 @@
 "use client";
 
 import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
-import { DumbbellIcon, HomeIcon, UserIcon, ZapIcon } from "lucide-react";
+import { DumbbellIcon, HomeIcon, SparklesIcon, UserIcon } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 
@@ -14,7 +14,7 @@ const Navbar = () => {
         {/* LOGO */}
         <Link href="/" className="flex items-center gap-2">
           <div className="p-1 bg-primary/10 rounded">
-            <ZapIcon className="w-4 h-4 text-primary" />
+            <DumbbellIcon className="w-4 h-4 text-primary" />
           </div>
           <span className="text-xl font-bold font-mono">
             fit<span className="text-primary">mate</span>.ai
@@ -37,7 +37,7 @@ const Navbar = () => {
                 href="/generate-program"
                 className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
-                <DumbbellIcon size={16} />
+                <SparklesIcon size={16} />
                 <span className="hidden sm:inline">Generate</span>
               </Link>
 

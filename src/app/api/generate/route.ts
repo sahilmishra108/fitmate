@@ -1,8 +1,18 @@
-import { hf } from "@/lib/ai";
+import { aiProviderInfo, chat, type ChatMessage } from "@/lib/ai";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-const MODEL = process.env.HF_MODEL || "Qwen/Qwen2.5-72B-Instruct";
+// Plan generation can take a while on large models.
+export const maxDuration = 60;
+
+// Reports which AI provider and model are in use (no key details).
+export async function GET() {
+  try {
+    return NextResponse.json(await aiProviderInfo());
+  } catch (error) {
+    return NextResponse.json({ error: (error as Error).message }, { status: 503 });
+  }
+}
 
 export async function POST(req: Request) {
   const { userId } = await auth();
@@ -11,17 +21,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { messages } = await req.json();
-
-    const response = await hf.chatCompletion({
-      model: MODEL,
-      messages,
-      max_tokens: 2500,
-    });
-
-    return NextResponse.json(response.choices[0].message);
+    const { messages } = (await req.json()) as { messages: ChatMessage[] };
+    const content = await chat(messages);
+    if (!content.trim()) throw new Error("The AI returned an empty reply");
+    return NextResponse.json({ role: "assistant", content });
   } catch (error) {
     console.error("Error generating AI response:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: "Plan generation failed" }, { status: 500 });
   }
 }

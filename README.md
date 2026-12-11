@@ -9,7 +9,7 @@ equipment, injuries and dietary needs, then saves your plans to your account so 
 
 - **Voice or text onboarding:** eight short questions, read aloud by the coach. Answer by speaking
   (Chrome and Edge), by typing, or by tapping a suggested answer. A progress panel shows what you've told it so far.
-- **AI-generated programs:** Qwen2.5-72B-Instruct (via Hugging Face Inference) writes a weekly workout split
+- **AI-generated programs:** an LLM on Groq (or Mistral, or Hugging Face) writes a weekly workout split
   with exercises, sets, reps and rest, a matching diet plan with calories and macros, and recovery tips.
   Injuries and equipment limits are planned around.
 - **Readable plans:** each plan is shown in Workout, Diet and Tips tabs, with tables for the exercises.
@@ -20,7 +20,7 @@ equipment, injuries and dietary needs, then saves your plans to your account so 
 ## Tech stack
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · Clerk ·
-Hugging Face Inference · MySQL · Vercel
+Groq / Mistral / Hugging Face · MySQL · Vercel
 
 ## Run it locally
 
@@ -35,7 +35,10 @@ Create the database tables with [`schema.sql`](schema.sql), then add a `.env.loc
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=...
 CLERK_SECRET_KEY=...
-HF_TOKEN=...                 # Hugging Face access token
+# AI provider: set one (the first one set is used, in this order)
+GROQ_API_KEY=...             # https://console.groq.com/keys
+MISTRAL_API_KEY=...          # https://console.mistral.ai/api-keys
+HF_TOKEN=...                 # Hugging Face (needs Inference Provider credits)
 MYSQL_HOST=localhost
 MYSQL_USER=...
 MYSQL_PASSWORD=...
@@ -44,7 +47,8 @@ MYSQL_DATABASE=fitmate
 # Optional
 MYSQL_PORT=3306
 MYSQL_SSL=true               # for hosted MySQL that requires TLS
-HF_MODEL=Qwen/Qwen2.5-72B-Instruct
+AI_PROVIDER=groq             # force groq | mistral | huggingface
+AI_MODEL=...                 # pin a model (otherwise the best available is picked)
 ```
 
 Start the development server and open <http://localhost:3000>:
@@ -53,7 +57,8 @@ Start the development server and open <http://localhost:3000>:
 npm run dev
 ```
 
-`GET /api/health` reports whether the database is reachable.
+`GET /api/health` reports whether the database is reachable, and `GET /api/generate` which AI provider and
+model are in use.
 
 ## Deploying
 
@@ -71,6 +76,7 @@ security issues, so keep `next` up to date.
 | `src/app/api/generate/` | Plan generation (signed-in users only) |
 | `src/app/api/plans/` | List, save and activate the signed-in user's plans |
 | `src/app/api/health/` | Database health check |
+| `src/lib/ai.ts` | AI provider and model selection |
 | `src/lib/plan.ts` | Questions, prompt and plan parsing |
 | `src/lib/current-user.ts` | Maps the Clerk user to a database user |
 | `src/components/` | Navbar, footer, plan view, Markdown renderer and home page sections |

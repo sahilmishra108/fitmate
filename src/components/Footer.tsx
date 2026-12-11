@@ -1,4 +1,4 @@
-import { ZapIcon } from "lucide-react";
+import { DumbbellIcon } from "lucide-react";
 import Link from "next/link";
 
 const Footer = () => {
@@ -13,7 +13,7 @@ const Footer = () => {
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link href="/" className="flex items-center gap-2">
               <div className="p-1 bg-primary/10 rounded">
-                <ZapIcon className="w-4 h-4 text-primary" />
+                <DumbbellIcon className="w-4 h-4 text-primary" />
               </div>
               <span className="text-xl font-bold font-mono">
                 fit<span className="text-primary">mate</span>.ai
