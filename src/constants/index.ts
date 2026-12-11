@@ -114,3 +114,32 @@ export const USER_PROGRAMS = [
     },
   },
 ];
+// Hindi text for the program cards on the home page, by program id.
+export const USER_PROGRAMS_HI: Record<number, {
+  goal: string; level: string; equipment: string; workout: string; diet: string; description: string;
+}> = {
+  1: {
+    goal: "वज़न घटाना",
+    level: "शुरुआती",
+    equipment: "होम जिम",
+    workout: "शुरुआती वज़न घटाने का प्रोग्राम",
+    diet: "संतुलित पोषण प्लान (लैक्टोज़-फ़्री)",
+    description: "जोड़ों के अनुकूल एक्सरसाइज़ से नियमित आदत बनाने पर ध्यान, ताकि कमर के निचले हिस्से पर ज़ोर न पड़े...",
+  },
+  2: {
+    goal: "मसल बनाना",
+    level: "इंटरमीडिएट",
+    equipment: "पूरा जिम",
+    workout: "हाइपरट्रॉफ़ी पर आधारित मसल बिल्डिंग",
+    diet: "मसल बिल्डिंग पोषण प्लान",
+    description: "पांच दिन का स्प्लिट जो हर मसल ग्रुप को सही वॉल्यूम और रिकवरी देकर ताकत और आकार बढ़ाता है...",
+  },
+  3: {
+    goal: "सामान्य फ़िटनेस",
+    level: "इंटरमीडिएट",
+    equipment: "सिर्फ़ बॉडीवेट",
+    workout: "फ़ंक्शनल फ़िटनेस प्रोग्राम",
+    diet: "संतुलित शाकाहारी पोषण",
+    description: "रोज़मर्रा के कामों के लिए फ़ंक्शनल मूवमेंट, जो घुटनों पर हल्के रहते हैं। कोर, मोबिलिटी और दिल की सेहत पर ज़ोर...",
+  },
+};

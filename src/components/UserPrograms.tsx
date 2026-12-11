@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,9 +12,11 @@ import {
   AppleIcon,
   ShieldIcon,
 } from "lucide-react";
-import { USER_PROGRAMS } from "@/constants";
+import { USER_PROGRAMS, USER_PROGRAMS_HI } from "@/constants";
+import { useLang } from "@/lib/i18n";
 
 const UserPrograms = () => {
+  const { lang, t } = useLang();
   return (
     <div className="w-full pb-24 pt-16 relative">
       <div className="container mx-auto max-w-6xl px-4">
@@ -22,20 +26,20 @@ const UserPrograms = () => {
           <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-background/70">
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
-              <span className="text-sm text-primary font-medium">Program Gallery</span>
+              <span className="text-sm text-primary font-medium">{t("gallery.label")}</span>
             </div>
-            <div className="text-sm text-muted-foreground">Featured Plans</div>
+            <div className="text-sm text-muted-foreground">{t("gallery.featured")}</div>
           </div>
 
           {/* HEADER CONTENT */}
           <div className="p-8 text-center">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="text-foreground">AI-Generated </span>
-              <span className="text-primary">Programs</span>
+              <span className="text-foreground">{t("gallery.title1")}</span>
+              <span className="text-primary">{t("gallery.title2")}</span>
             </h2>
 
             <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-10">
-              Explore personalized fitness plans our AI assistant has created for other users
+              {t("gallery.sub")}
             </p>
 
             {/* STATS */}
@@ -43,21 +47,21 @@ const UserPrograms = () => {
               <div className="flex flex-col items-center">
                 <p className="text-3xl text-primary">500+</p>
                 <p className="text-sm text-muted-foreground uppercase tracking-wide mt-1">
-                  PROGRAMS
+                  {t("gallery.programs")}
                 </p>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <div className="flex flex-col items-center">
                 <p className="text-3xl text-primary">3min</p>
                 <p className="text-sm text-muted-foreground uppercase tracking-wide mt-1">
-                  CREATION TIME
+                  {t("gallery.time")}
                 </p>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <div className="flex flex-col items-center">
                 <p className="text-3xl text-primary">100%</p>
                 <p className="text-sm text-muted-foreground uppercase tracking-wide mt-1">
-                  PERSONALIZED
+                  {t("hero.personalized")}
                 </p>
               </div>
             </div>
@@ -66,7 +70,9 @@ const UserPrograms = () => {
 
         {/* Program cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {USER_PROGRAMS.map((program) => (
+          {USER_PROGRAMS.map((program) => {
+            const h = lang === "hi" ? USER_PROGRAMS_HI[program.id] : null;
+            return (
             <Card
               key={program.id}
               className="bg-card/90 backdrop-blur-sm border border-border hover:border-primary/50 transition-colors overflow-hidden"
@@ -78,7 +84,7 @@ const UserPrograms = () => {
                   <span className="text-sm text-primary">USER.{program.id}</span>
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  {program.fitness_level.toUpperCase()}
+                  {h ? h.level : program.fitness_level.toUpperCase()}
                 </div>
               </div>
 
@@ -98,7 +104,7 @@ const UserPrograms = () => {
                     </CardTitle>
                     <div className="text-sm text-muted-foreground flex items-center gap-2 mt-1">
                       <Users className="h-4 w-4" />
-                      {program.age}y • {program.workout_days}d/week
+                      {program.age}{t("gallery.years")} • {program.workout_days}{t("gallery.perWeek")}
                     </div>
                   </div>
                 </div>
@@ -106,7 +112,7 @@ const UserPrograms = () => {
                 <div className="flex justify-between items-center gap-4">
                   <div className="px-3 py-1 bg-primary/10 rounded border border-primary/20 text-sm text-primary flex items-center gap-2">
                     <Sparkles className="h-4 w-4" />
-                    {program.fitness_goal}
+                    {h ? h.goal : program.fitness_goal}
                   </div>
                   <div className="text-sm text-muted-foreground flex items-center gap-2">
                     <Clock className="h-4 w-4" />
@@ -125,11 +131,11 @@ const UserPrograms = () => {
                     <div className="flex-1">
                       <div className="flex justify-between items-center">
                         <h3 className="font-medium text-foreground">
-                          {program.workout_plan.title}
+                          {h ? h.workout : program.workout_plan.title}
                         </h3>
                       </div>
                       <p className="text-sm text-muted-foreground mt-1">
-                        {program.equipment_access}
+                        {h ? h.equipment : program.equipment_access}
                       </p>
                     </div>
                   </div>
@@ -140,10 +146,10 @@ const UserPrograms = () => {
                     </div>
                     <div className="flex-1">
                       <div className="flex justify-between items-center">
-                        <h3 className="font-medium text-foreground">{program.diet_plan.title}</h3>
+                        <h3 className="font-medium text-foreground">{h ? h.diet : program.diet_plan.title}</h3>
                       </div>
                       <p className="text-sm text-muted-foreground mt-1">
-                        System optimized nutrition
+                        {t("gallery.nutrition")}
                       </p>
                     </div>
                   </div>
@@ -154,10 +160,10 @@ const UserPrograms = () => {
                     </div>
                     <div className="flex-1">
                       <div className="flex justify-between items-center">
-                        <h3 className="font-medium text-foreground">AI Safety Protocols</h3>
+                        <h3 className="font-medium text-foreground">{t("gallery.safety")}</h3>
                       </div>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Protection systems enabled
+                        {t("gallery.safetySub")}
                       </p>
                     </div>
                   </div>
@@ -167,7 +173,7 @@ const UserPrograms = () => {
                 <div className="mt-5 pt-5 border-t border-border">
                   <div className="text-sm text-muted-foreground">
                     <span className="text-primary">&gt; </span>
-                    {program.workout_plan.description.substring(0, 120)}...
+                    {h ? h.description : `${program.workout_plan.description.substring(0, 120)}...`}
                   </div>
                 </div>
               </CardContent>
@@ -175,13 +181,14 @@ const UserPrograms = () => {
               <CardFooter className="px-5 py-4 border-t border-border">
                 <Link href="/generate-program" className="w-full">
                   <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-                    Build a Program Like This
+                    {t("gallery.like")}
                     <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
               </CardFooter>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA section */}
@@ -191,12 +198,12 @@ const UserPrograms = () => {
               size="lg"
               className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-lg"
             >
-              Generate Your Program
+              {t("gallery.cta")}
               <Sparkles className="ml-2 h-5 w-5" />
             </Button>
           </Link>
           <p className="text-muted-foreground mt-4">
-            Join 500+ users with AI-customized fitness programs
+            {t("gallery.join")}
           </p>
         </div>
       </div>

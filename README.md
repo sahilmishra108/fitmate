@@ -7,8 +7,13 @@ equipment, injuries and dietary needs, then saves your plans to your account so 
 
 ## Features
 
-- **Voice or text onboarding:** eight short questions, read aloud by the coach. Answer by speaking
-  (Chrome and Edge), by typing, or by tapping a suggested answer. A progress panel shows what you've told it so far.
+- **Coach Titan:** an animated muscle-robot coach asks the eight questions. Its eye, mouth and headphones
+  light up while it speaks, it shows a listening ripple while your mic is on and a scanning ring while the plan
+  is written, and its lines type out in a caption beside the chat.
+- **Voice or text onboarding:** answer by speaking (Chrome and Edge), by typing, or by tapping a suggested
+  answer. A progress bar shows what you've told it so far.
+- **English and हिंदी:** switch languages from the navbar. The whole site, the questions, the coach's voice
+  (hi-IN / en-US) and the generated plan follow the chosen language; the choice is remembered in the browser.
 - **AI-generated programs:** an LLM on Groq (or Mistral, or Hugging Face) writes a weekly workout split
   with exercises, sets, reps and rest, a matching diet plan with calories and macros, and recovery tips.
   Injuries and equipment limits are planned around.

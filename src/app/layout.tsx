@@ -4,6 +4,7 @@ import "./globals.css";
 import AuthProvider from "@/providers/AuthProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/lib/i18n";
 
 // Geist is bundled so builds never depend on reaching Google Fonts.
 const geistSans = localFont({
@@ -35,6 +36,7 @@ export default function RootLayout({
     <AuthProvider>
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
+          <LanguageProvider>
           <Navbar />
 
           <div className="fixed inset-0 -z-1">
@@ -43,6 +45,7 @@ export default function RootLayout({
           </div>
           <main className="pt-24 flex-grow">{children}</main>
           <Footer />
+          </LanguageProvider>
         </body>
       </html>
     </AuthProvider>

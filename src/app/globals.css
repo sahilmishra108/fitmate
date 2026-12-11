@@ -261,6 +261,22 @@
   animation: pulse-ring 1.6s ease-out infinite;
 }
 
+/* Coach avatar */
+@keyframes coach-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+@keyframes coach-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-3px) rotate(-0.4deg); } 65% { transform: translateY(1px) rotate(0.3deg); } }
+@keyframes coach-talk { 0%,100% { transform: scaleX(0.35); opacity: 0.35; } 25% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.55); opacity: 0.7; } 75% { transform: scaleX(0.9); opacity: 0.95; } }
+@keyframes coach-glow { 0%,100% { opacity: 0.45; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes coach-blink { 0%,92%,100% { opacity: 0.8; } 95% { opacity: 0.1; } }
+@keyframes coach-ripple { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes caret { 50% { opacity: 0; } }
+.animate-coach-breathe { animation: coach-breathe 5s ease-in-out infinite; }
+.animate-coach-bob { animation: coach-bob 0.9s ease-in-out infinite; }
+.animate-coach-talk { animation: coach-talk 0.32s ease-in-out infinite; }
+.animate-coach-glow { animation: coach-glow 0.7s ease-in-out infinite; }
+.animate-coach-blink { animation: coach-blink 4s ease-in-out infinite; }
+.animate-coach-ripple { animation: coach-ripple 1.8s ease-out infinite; }
+.animate-caret { animation: caret 1s steps(1) infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

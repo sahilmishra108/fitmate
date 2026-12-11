@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import PlanView from "@/components/PlanView";
 import { QUESTIONS } from "@/lib/plan";
 import { cn } from "@/lib/utils";
+import { useLang, type Lang } from "@/lib/i18n";
 
 interface PlanRow {
   id: number;
@@ -56,10 +57,12 @@ const toPlan = (r: PlanRow): Plan => {
   };
 };
 
-const fmt = (d: Date) => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+const fmt = (d: Date, lang: Lang) =>
+  d.toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export default function ProfilePage() {
   const { user } = useUser();
+  const { lang, t } = useLang();
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const [error, setError] = useState("");
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -75,7 +78,7 @@ export default function ProfilePage() {
       setSelectedId((cur) => cur ?? list.find((p) => p.active)?.id ?? list[0]?.id ?? null);
       setError("");
     } catch {
-      setError("Couldn't load your plans. Please refresh to try again.");
+      setError("load");
     }
   }, []);
 
@@ -106,26 +109,26 @@ export default function ProfilePage() {
               <img src={user.imageUrl} alt="" className="size-14 rounded-full border border-border" />
             )}
             <div>
-              <span className="eyebrow">My plans</span>
+              <span className="eyebrow">{t("profile.eyebrow")}</span>
               <h1 className="mt-3 text-3xl font-black sm:text-4xl">
-                {user?.firstName ? `${user.firstName}'s plans` : "Your plans"}
+                {user?.firstName ? t("profile.titleNamed", { name: user.firstName }) : t("profile.title")}
               </h1>
             </div>
           </div>
           <Button asChild className="h-11 rounded-full px-6 font-semibold">
             <Link href="/generate-program">
-              <Plus /> New plan
+              <Plus /> {t("profile.new")}
             </Link>
           </Button>
         </div>
 
         {error && (
-          <p className="mt-10 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm">{error}</p>
+          <p className="mt-10 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm">{t("profile.loadError")}</p>
         )}
 
         {!plans && !error && (
           <div className="mt-16 flex items-center justify-center gap-3 text-muted-foreground">
-            <Loader2 className="size-5 animate-spin" /> Loading your plans...
+            <Loader2 className="size-5 animate-spin" /> {t("profile.loading")}
           </div>
         )}
 
@@ -134,13 +137,13 @@ export default function ProfilePage() {
             <span className="grid size-14 place-items-center rounded-2xl bg-primary/12 text-primary">
               <Sparkles className="size-6" />
             </span>
-            <h2 className="mt-6 text-2xl font-bold">No plans yet</h2>
+            <h2 className="mt-6 text-2xl font-bold">{t("profile.emptyTitle")}</h2>
             <p className="mt-2 max-w-md text-muted-foreground">
-              Answer eight quick questions and FitMate will build your first workout and diet plan.
+              {t("profile.emptyBody")}
             </p>
             <Button asChild size="lg" className="mt-8 h-12 rounded-full px-7 font-semibold">
               <Link href="/generate-program">
-                Build my first plan <ArrowRight />
+                {t("profile.emptyCta")} <ArrowRight />
               </Link>
             </Button>
           </div>
@@ -150,7 +153,7 @@ export default function ProfilePage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-[300px_1fr]">
             <aside className="space-y-3">
               <p className="text-sm font-semibold text-muted-foreground">
-                {plans.length} {plans.length === 1 ? "plan" : "plans"}
+                {plans.length === 1 ? t("profile.count1") : t("profile.countN", { n: plans.length })}
               </p>
               {plans.map((p) => (
                 <button
@@ -166,12 +169,12 @@ export default function ProfilePage() {
                     <p className="font-semibold leading-snug">{p.name}</p>
                     {p.active && (
                       <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase text-primary-foreground">
-                        Active
+                        {t("profile.active")}
                       </span>
                     )}
                   </div>
                   <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <CalendarDays className="size-3.5" /> {fmt(p.created)}
+                    <CalendarDays className="size-3.5" /> {fmt(p.created, lang)}
                   </p>
                 </button>
               ))}
@@ -182,11 +185,11 @@ export default function ProfilePage() {
                 <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-start">
                   <div>
                     <h2 className="text-2xl font-bold">{selected.name}</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">Created {fmt(selected.created)}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{t("profile.created", { date: fmt(selected.created, lang) })}</p>
                   </div>
                   {selected.active ? (
                     <span className="h-fit rounded-full border border-primary/40 px-3 py-1 text-xs font-semibold text-primary">
-                      Your active plan
+                      {t("profile.yourActive")}
                     </span>
                   ) : (
                     <Button
@@ -196,7 +199,7 @@ export default function ProfilePage() {
                       disabled={activating === selected.id}
                     >
                       {activating === selected.id && <Loader2 className="animate-spin" />}
-                      Make active
+                      {t("profile.makeActive")}
                     </Button>
                   )}
                 </div>
@@ -206,7 +209,7 @@ export default function ProfilePage() {
                     {selected.answers.map((a, i) =>
                       QUESTIONS[i] ? (
                         <div key={i} className="rounded-full border border-border bg-background/60 px-3 py-1 text-xs">
-                          <dt className="inline text-muted-foreground">{QUESTIONS[i].topic}: </dt>
+                          <dt className="inline text-muted-foreground">{QUESTIONS[i].topic[lang]}: </dt>
                           <dd className="inline">{a}</dd>
                         </div>
                       ) : null

@@ -1,10 +1,14 @@
+"use client";
+
 import TerminalOverlay from "@/components/TerminalOverlay";
 import { Button } from "@/components/ui/button";
 import UserPrograms from "@/components/UserPrograms";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
+import { useLang } from "@/lib/i18n";
 
 const HomePage = () => {
+  const { t } = useLang();
   return (
     <div className="flex flex-col min-h-screen text-foreground overflow-hidden">
       <section className="relative z-10 py-24 flex-grow">
@@ -14,17 +18,17 @@ const HomePage = () => {
             <div className="lg:col-span-7 space-y-8 relative">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
                 <div>
-                  <span className="text-[--ice-blue]">Transform</span>
+                  <span className="text-[--ice-blue]">{t("hero.l1")}</span>
                 </div>
                 <div>
-                  <span className="text-primary">Your Body</span>
+                  <span className="text-primary">{t("hero.l2")}</span>
                 </div>
                 <div className="pt-2">
-                  <span className="text-[--ice-blue]">With Advanced</span>
+                  <span className="text-[--ice-blue]">{t("hero.l3")}</span>
                 </div>
                 <div className="pt-2">
-                  <span className="text-foreground">AI</span>
-                  <span className="text-primary"> Technology</span>
+                  <span className="text-foreground">{t("hero.l4a")}</span>
+                  <span className="text-primary">{t("hero.l4b")}</span>
                 </div>
               </h1>
 
@@ -32,25 +36,24 @@ const HomePage = () => {
               <div className="h-px w-full bg-gradient-to-r from-primary via-secondary to-primary opacity-50"></div>
 
               <p className="text-xl text-muted-foreground w-2/3">
-                Talk to our AI assistant and get personalized diet plans and workout routines
-                designed just for you
+                {t("hero.sub")}
               </p>
 
               {/* STATS */}
               <div className="flex items-center gap-10 py-6 font-mono">
                 <div className="flex flex-col">
                   <div className="text-2xl text-primary">500+</div>
-                  <div className="text-xs uppercase tracking-wider">ACTIVE USERS</div>
+                  <div className="text-xs uppercase tracking-wider">{t("hero.users")}</div>
                 </div>
                 <div className="h-12 w-px bg-gradient-to-b from-transparent via-border to-transparent"></div>
                 <div className="flex flex-col">
                   <div className="text-2xl text-primary">3min</div>
-                  <div className="text-xs uppercase tracking-wider">GENERATION</div>
+                  <div className="text-xs uppercase tracking-wider">{t("hero.generation")}</div>
                 </div>
                 <div className="h-12 w-px bg-gradient-to-b from-transparent via-border to-transparent"></div>
                 <div className="flex flex-col">
                   <div className="text-2xl text-primary">100%</div>
-                  <div className="text-xs uppercase tracking-wider">PERSONALIZED</div>
+                  <div className="text-xs uppercase tracking-wider">{t("hero.personalized")}</div>
                 </div>
               </div>
 
@@ -62,7 +65,7 @@ const HomePage = () => {
                   className="overflow-hidden bg-primary text-primary-foreground px-8 py-6 text-lg font-medium"
                 >
                   <Link href={"/generate-program"} className="flex items-center font-mono">
-                    Build Your Program
+                    {t("hero.cta")}
                     <ArrowRightIcon className="ml-2 size-5" />
                   </Link>
                 </Button>
@@ -84,7 +87,7 @@ const HomePage = () => {
                 <div className="relative overflow-hidden rounded-lg bg-cyber-black">
                   <img
                     src="/hero-ai3.png"
-                    alt="AI Fitness Coach"
+                    alt={t("hero.alt")}
                     className="size-full object-cover object-center"
                   />
 
