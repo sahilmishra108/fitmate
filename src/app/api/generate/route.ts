@@ -21,8 +21,10 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { messages } = (await req.json()) as { messages: ChatMessage[] };
-    const content = await chat(messages);
+    const { messages, maxTokens } = (await req.json()) as { messages: ChatMessage[]; maxTokens?: number };
+    // Hindi text takes more tokens than English, so allow room for a full plan.
+    const limit = Math.min(Math.max(Number(maxTokens) || 8000, 500), 8000);
+    const content = await chat(messages, limit);
     if (!content.trim()) throw new Error("The AI returned an empty reply");
     return NextResponse.json({ role: "assistant", content });
   } catch (error) {

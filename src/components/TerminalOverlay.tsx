@@ -6,7 +6,7 @@ const TerminalOverlay = () => {
   const { t } = useLang();
   return (
     <div className="absolute bottom-0 left-0 right-0 p-4">
-      <div className="relative bg-cyber-terminal-bg backdrop-blur-sm border border-border rounded-lg p-3 overflow-hidden font-mono">
+      <div className="relative bg-cyber-terminal-bg backdrop-blur-sm border-l-4 border-volt border-y border-r border-y-border border-r-border p-3 overflow-hidden font-mono">
         {/* Status bar */}
         <div className="flex items-center justify-between mb-2 border-b border-border pb-1">
           <div className="flex items-center gap-2">
@@ -22,16 +22,16 @@ const TerminalOverlay = () => {
 
         <div className="space-y-1.5 text-xs text-muted-foreground">
           <div className="flex items-center">
-            <div className="text-primary mr-2">01</div>
-            <span>{t("term.1")}</span>
+            <div className="font-sport text-lg leading-none text-primary mr-2 w-5">01</div>
+            <span className="flex-1">{t("term.1")}</span><span className="h-1 w-12 bg-secondary/40"><span className="block h-full w-full bg-volt" /></span>
           </div>
           <div className="flex items-center">
-            <div className="text-primary mr-2">02</div>
-            <span>{t("term.2")}</span>
+            <div className="font-sport text-lg leading-none text-primary mr-2 w-5">02</div>
+            <span className="flex-1">{t("term.2")}</span><span className="h-1 w-12 bg-secondary/40"><span className="block h-full w-2/3 bg-primary" /></span>
           </div>
           <div className="flex items-center">
-            <div className="text-primary mr-2">03</div>
-            <span>{t("term.3")}</span>
+            <div className="font-sport text-lg leading-none text-primary mr-2 w-5">03</div>
+            <span className="flex-1">{t("term.3")}</span><span className="h-1 w-12 bg-secondary/40"><span className="block h-full w-1/3 bg-primary" /></span>
           </div>
         </div>
       </div>

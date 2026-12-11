@@ -7,6 +7,9 @@ equipment, injuries and dietary needs, then saves your plans to your account so 
 
 ## Features
 
+- **Athletic home page:** a sports-poster hero with the robot athlete, a scoreboard, a training ticker,
+  an interactive "Choose your discipline" week planner (fat burn, muscle build, endurance, mobility & yoga)
+  and a three-round guide to how FitMate works.
 - **Coach Titan:** an animated muscle-robot coach asks the eight questions. Its eye, mouth and headphones
   light up while it speaks, it shows a listening ripple while your mic is on and a scanning ring while the plan
   is written, and its lines type out in a caption beside the chat.
@@ -18,6 +21,8 @@ equipment, injuries and dietary needs, then saves your plans to your account so 
   with exercises, sets, reps and rest, a matching diet plan with calories and macros, and recovery tips.
   Injuries and equipment limits are planned around.
 - **Readable plans:** each plan is shown in Workout, Diet and Tips tabs, with tables for the exercises.
+  A language switch on every plan shows it in English or Hindi; the AI translates it on demand and the
+  translation is cached in the browser.
 - **My plans:** every plan you generate is saved. Pick any one to read it, and mark which one is active.
 - **Accounts:** sign-up and sign-in with Clerk. Your database record is created on first use, and the API
   only ever returns or changes the signed-in user's own plans.
